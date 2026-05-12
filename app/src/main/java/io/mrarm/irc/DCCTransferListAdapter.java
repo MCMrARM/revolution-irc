@@ -428,7 +428,7 @@ public class DCCTransferListAdapter extends RecyclerView.Adapter implements
 
         public void open() {
             if (mFileUri != null && mFileUri.length() > 0) {
-                Uri uri = Uri.parse("content://io.mrarm.irc.dccfileprovider/" + mEntryId);
+                Uri uri = Uri.parse("content://irc.client.test.dccfileprovider/" + mEntryId);
                 String mimeType = MimeTypeMap.getSingleton().getMimeTypeFromExtension(
                         MimeTypeMap.getFileExtensionFromUrl(mFileUri));
                 Intent intent = new Intent(Intent.ACTION_VIEW);

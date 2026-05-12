@@ -8,8 +8,10 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.net.ConnectivityManager;
+import android.net.wifi.WifiManager;
 import android.os.Build;
 import android.os.IBinder;
+import android.os.PowerManager;
 import androidx.annotation.Nullable;
 import androidx.core.app.NotificationCompat;
 
@@ -41,6 +43,9 @@ public class IRCService extends Service implements ServerConnectionManager.Conne
 
     private Map<ServerConnectionInfo, MessageListener> messageListeners = new HashMap<>();
 
+    private PowerManager.WakeLock mWakeLock;
+    private WifiManager.WifiLock mWifiLock;
+
     public static void start(Context context) {
         Intent intent = new Intent(context, IRCService.class);
         intent.setAction(ACTION_START_FOREGROUND);
@@ -70,6 +75,14 @@ public class IRCService extends Service implements ServerConnectionManager.Conne
     public void onCreate() {
         super.onCreate();
 
+        PowerManager powerManager = (PowerManager) getSystemService(POWER_SERVICE);
+        mWakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "RevolutionIRC:ServiceWakeLock");
+        mWakeLock.acquire();
+
+        WifiManager wifiManager = (WifiManager) getApplicationContext().getSystemService(WIFI_SERVICE);
+        mWifiLock = wifiManager.createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "RevolutionIRC:WifiLock");
+        mWifiLock.acquire();
+
         WarningHelper.setAppContext(getApplicationContext());
 
         ChatLogStorageManager.getInstance(getApplicationContext());
@@ -86,6 +99,11 @@ public class IRCService extends Service implements ServerConnectionManager.Conne
     @Override
     public void onDestroy() {
         super.onDestroy();
+
+        if (mWakeLock != null && mWakeLock.isHeld())
+            mWakeLock.release();
+        if (mWifiLock != null && mWifiLock.isHeld())
+            mWifiLock.release();
 
         if (ServerConnectionManager.hasInstance()) {
             for (ServerConnectionInfo connection : ServerConnectionManager.getInstance(this)

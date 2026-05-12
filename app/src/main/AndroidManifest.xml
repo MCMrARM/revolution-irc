@@ -3,17 +3,20 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:name=".IRCApplication"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:manageSpaceActivity=".StorageSettingsActivity"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
@@ -165,7 +168,7 @@
 
         <provider
             android:name="androidx.core.content.FileProvider"
-            android:authorities="io.mrarm.irc.fileprovider"
+            android:authorities="irc.client.test.fileprovider"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data
@@ -174,7 +177,7 @@
         </provider>
         <provider
             android:name=".DCCFileProvider"
-            android:authorities="io.mrarm.irc.dccfileprovider"
+            android:authorities="irc.client.test.dccfileprovider"
             android:exported="false"
             android:grantUriPermissions="true" />
     </application>

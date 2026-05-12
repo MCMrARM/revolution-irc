@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Revolution IRC</string>
+    <string name="app_name">RevIRC</string>
 
     <!-- Chat -->
 
@@ -734,5 +734,11 @@
     <string name="dcc_download_dir_custom">Custom</string>
 
     <string name="dcc_error_no_activity">No application found to open the specified file</string>
+
+    <!-- Battery optimization -->
+
+    <string name="battery_optimization_title">Keep connection alive</string>
+    <string name="battery_optimization_message">To stay connected to IRC in the background, you must allow the app to run without battery restrictions.</string>
+    <string name="battery_optimization_configure">Configure</string>
 
 </resources>

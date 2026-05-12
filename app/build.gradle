@@ -4,11 +4,11 @@ apply plugin: 'io.mrarm.irc.build.settings-builder'
 android {
     compileSdkVersion 33
     defaultConfig {
-        applicationId "io.mrarm.irc"
+        applicationId "irc.client.test"
         minSdkVersion 17
         targetSdkVersion 30
-        versionCode 13
-        versionName "0.5.5"
+        versionCode 100
+        versionName "1.0.5_beta"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
             useSupportLibrary true
@@ -16,19 +16,23 @@ android {
         vectorDrawables.useSupportLibrary = true
     }
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
     buildTypes {
         release {
             minifyEnabled true
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
         debug {
             multiDexEnabled true
         }
     }
     namespace 'io.mrarm.irc'
+
+    buildFeatures {
+        buildConfig true
+    }
 }
 
 dependencies {
@@ -41,7 +45,7 @@ dependencies {
     implementation 'androidx.cardview:cardview:1.0.0'
     implementation 'androidx.documentfile:documentfile:1.0.1'
     implementation 'com.google.android.material:material:1.8.0'
-    implementation 'com.google.android:flexbox:2.0.1'
+    implementation 'com.google.android.flexbox:flexbox:3.0.0'
     implementation 'com.github.mcmrarm:chatlib:0.3.3'
     implementation 'com.github.mcmrarm:chatlib-android-core:0.1.0'
     implementation 'com.github.mcmrarm:chatlib-android-storage:0.3.1'

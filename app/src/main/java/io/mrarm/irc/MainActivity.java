@@ -1,12 +1,15 @@
 package io.mrarm.irc;
 
+import android.Manifest;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.database.Cursor;
 import android.net.Uri;
+import android.os.Build;
 import android.os.ParcelFileDescriptor;
 import android.provider.OpenableColumns;
 import androidx.annotation.NonNull;
@@ -20,6 +23,8 @@ import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.appcompat.app.AlertDialog;
 
 import android.os.Bundle;
+import android.os.PowerManager;
+import android.provider.Settings;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.appcompat.widget.Toolbar;
@@ -67,6 +72,7 @@ public class MainActivity extends ThemedActivity implements IRCApplication.ExitC
     private static final int REQUEST_CODE_PICK_FILE_DCC = 100;
     private static final int REQUEST_CODE_DCC_FOLDER_PERMISSION = 101;
     private static final int REQUEST_CODE_DCC_STORAGE_PERMISSION = 102;
+    private static final int REQUEST_CODE_POST_NOTIFICATIONS = 103;
 
     private NightModeRecreateHelper mNightModeHelper = new NightModeRecreateHelper(this);
     private LockableDrawerLayout mDrawerLayout;
@@ -146,6 +152,36 @@ public class MainActivity extends ThemedActivity implements IRCApplication.ExitC
             return;
 
         handleIntent(getIntent());
+        checkBatteryOptimizations();
+        checkNotificationPermission();
+    }
+
+    private void checkNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[] { Manifest.permission.POST_NOTIFICATIONS }, REQUEST_CODE_POST_NOTIFICATIONS);
+            }
+        }
+    }
+
+    private void checkBatteryOptimizations() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            String packageName = getPackageName();
+            PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+            if (!pm.isIgnoringBatteryOptimizations(packageName)) {
+                new AlertDialog.Builder(this)
+                        .setTitle(R.string.battery_optimization_title)
+                        .setMessage(R.string.battery_optimization_message)
+                        .setPositiveButton(R.string.battery_optimization_configure, (dialog, which) -> {
+                            Intent intent = new Intent();
+                            intent.setAction(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS);
+                            intent.setData(Uri.parse("package:" + packageName));
+                            startActivity(intent);
+                        })
+                        .setNegativeButton(R.string.action_cancel, null)
+                        .show();
+            }
+        }
     }
 
     private void handleIntent(Intent intent) {
